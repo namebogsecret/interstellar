@@ -359,6 +359,7 @@ export function applyStatic() {
   const pick = (el, key) => (touch && el.dataset.i18nTouch) ? el.dataset.i18nTouch : key;
   document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(pick(el, el.dataset.i18n)); });
   document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(pick(el, el.dataset.i18nHtml)); });
+  document.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   document.querySelectorAll('[data-lang]').forEach((el) => el.classList.toggle('active', el.dataset.lang === lang));
 }
 
