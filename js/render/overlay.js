@@ -25,9 +25,16 @@ export class Overlay {
   }
 
   event(text) {
-    this._events.push({ text, t: performance.now() });
+    const entry = { text, t: performance.now() };
+    this._events.push(entry);
     if (this._events.length > 4) this._events.shift();
     this._render_events();
+    return entry;
+  }
+  // Убрать конкретное событие (например, стартовое «Click to start» после запуска).
+  drop(entry) {
+    const i = this._events.indexOf(entry);
+    if (i >= 0) { this._events.splice(i, 1); this._render_events(); }
   }
   _render_events() {
     this.log.innerHTML = this._events.map((e) => `<div>${e.text}</div>`).join('');

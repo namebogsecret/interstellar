@@ -85,7 +85,7 @@ window.addEventListener("unhandledrejection",function(ev){var r=ev.reason;p({typ
       <div id="langtoggle2"><span data-lang="en">English</span><span data-lang="ru">Русский</span></div>
       <h1>INTERSTELLAR</h1>
       <p class="sub" data-i18n="start.sub"></p>
-      <p data-i18n-html="start.short"></p>
+      <p data-i18n-html="start.short" data-i18n-touch="start.short.touch"></p>
       <details id="startdetails">
         <summary data-i18n="start.details.summary"></summary>
         <p data-i18n-html="start.intro"></p>
@@ -97,9 +97,28 @@ window.addEventListener("unhandledrejection",function(ev){var r=ev.reason;p({typ
              #help itself stays keyboard-only and hidden on touch, css above).
              body.touch swaps this in for the block above (css/style.css). -->
         <div class="controls controls-touch" data-i18n-html="start.controls.touch"></div>
-        <p class="tip" data-i18n-html="start.tip"></p>
+        <p class="tip" data-i18n-html="start.tip" data-i18n-touch="start.tip.touch"></p>
       </details>
-      <button id="startbtn" data-i18n="start.launch"></button>
+      <button id="startbtn" data-i18n="start.launch" data-i18n-touch="start.launch.touch"></button>
+      <details id="hub">
+        <summary data-i18n="hub.summary"></summary>
+        <nav class="hubgrid" aria-label="Tools">
+          <a href="accel.html"><b data-i18n="hub.accel.t"></b><span data-i18n="hub.accel.d"></span></a>
+          <a href="accuracy.html"><b data-i18n="hub.accuracy.t"></b><span data-i18n="hub.accuracy.d"></span></a>
+          <a href="comms.html"><b data-i18n="hub.comms.t"></b><span data-i18n="hub.comms.d"></span></a>
+          <a href="drake.html"><b data-i18n="hub.drake.t"></b><span data-i18n="hub.drake.d"></span></a>
+          <a href="dust.html"><b data-i18n="hub.dust.t"></b><span data-i18n="hub.dust.d"></span></a>
+          <a href="engines.html"><b data-i18n="hub.engines.t"></b><span data-i18n="hub.engines.d"></span></a>
+          <a href="laser-sail.html"><b data-i18n="hub.laser-sail.t"></b><span data-i18n="hub.laser-sail.d"></span></a>
+          <a href="mission.html"><b data-i18n="hub.mission.t"></b><span data-i18n="hub.mission.d"></span></a>
+          <a href="neighbors.html"><b data-i18n="hub.neighbors.t"></b><span data-i18n="hub.neighbors.d"></span></a>
+          <a href="physics-verification.html"><b data-i18n="hub.physics-verification.t"></b><span data-i18n="hub.physics-verification.d"></span></a>
+          <a href="porthole.html"><b data-i18n="hub.porthole.t"></b><span data-i18n="hub.porthole.d"></span></a>
+          <a href="relativistic-flight.html"><b data-i18n="hub.relativistic-flight.t"></b><span data-i18n="hub.relativistic-flight.d"></span></a>
+          <a href="twins.html"><b data-i18n="hub.twins.t"></b><span data-i18n="hub.twins.d"></span></a>
+          <a href="where-we-reach.html"><b data-i18n="hub.where-we-reach.t"></b><span data-i18n="hub.where-we-reach.d"></span></a>
+        </nav>
+      </details>
       <p class="cta" data-i18n-html="start.cta"></p>
       <p class="sub"><a rel="author" href="https://tutor.podlevskikh.com/" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">Vladimir Podlevskikh</a></p>
     </div>

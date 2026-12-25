@@ -24,7 +24,7 @@ import { updateHUD } from './render/hud.js';
 import { Overlay } from './render/overlay.js';
 import { TouchControls } from './render/touch.js';
 import { SoundEngine } from './audio/audio.js';
-import { t, bodyName, fmtSpeed, fmtDist, applyStatic, setLang } from './i18n.js';
+import { t, bodyName, fmtSpeed, fmtDist, applyStatic, setLang, isTouchDevice } from './i18n.js';
 
 applyStatic();   // localize all static UI text on load
 
@@ -175,7 +175,7 @@ spawnAt('Earth');
 sim.target = byName('Moon'); sim.targetIdx = BODIES.indexOf(sim.target);
 
 const overlay = new Overlay(views);
-overlay.event(t('ev.online'));
+const onlineEvent = overlay.event(t(isTouchDevice() ? 'ev.online.touch' : 'ev.online'));
 
 // Top-down system map: its own 2D-canvas overlay (js/render/map.js), never
 // routed through the Three.js scene/relativistic pass. Built once; toggled
@@ -819,18 +819,24 @@ requestAnimationFrame(frame);
 
 // ---- start screen / help --------------------------------------------------
 const startScreen = document.getElementById('startscreen');
+// body.flying — старт-экран закрыт: CSS уводит чужие виджеты (⚠️ обратной связи) с HUD.
+function showBriefing() { document.body.classList.remove('flying'); startScreen.style.display = 'flex'; }
 function launch() {
   startScreen.style.display = 'none';
+  document.body.classList.add('flying');
+  overlay.drop(onlineEvent);   // «Systems online… click to start» после старта — мусор в HUD
   onboarding.show();
   requestLockSafe(canvas);
 }
 document.getElementById('startbtn').addEventListener('click', launch);
 startScreen.addEventListener('click', (e) => { if (e.target === startScreen) launch(); });
+// Хаб инструментов: обычная навигация — клик не должен всплыть до запуска/захвата мыши.
+document.getElementById('hub')?.addEventListener('click', (e) => e.stopPropagation());
 // H re-opens the briefing (and releases the mouse so it's readable).
 window.addEventListener('keydown', (e) => {
   if (e.key.toLowerCase() === 'h') {
     document.exitPointerLock?.();
-    startScreen.style.display = 'flex';
+    showBriefing();
   }
 });
 
@@ -842,7 +848,7 @@ document.querySelectorAll('[data-lang]').forEach((el) => {
 // Touch / mobile controls on coarse-pointer devices (reuse the same hooks).
 if (isTouch) {
   document.body.classList.add('touch');
-  const openHelp = () => { document.exitPointerLock?.(); startScreen.style.display = 'flex'; };
+  const openHelp = () => { document.exitPointerLock?.(); showBriefing(); };
   new TouchControls(controls, ship, canvas, openHelp, sim);
 }
 

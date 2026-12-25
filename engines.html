@@ -79,7 +79,7 @@ window.addEventListener("unhandledrejection",function(ev){var r=ev.reason;p({typ
   .axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
   .axis span.first { transform: none; } .axis span.last { transform: translateX(-100%); }
   .oos { color: #ffd28a; font-size: 10.5px; margin-left: 5px; font-weight: 400; }
-  .badge { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin: 1px 3px 1px 0; font-size: 11px; color: #ffd28a; white-space: nowrap; }
+  .badge { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin: 1px 3px 1px 0; font-size: 11px; color: #ffd28a; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
   .badge.bad { color: #ff9c9c; }
   .legend { color: var(--dim); font-size: 11.5px; margin: 4px 0; }
   .achart { position: relative; margin: 10px 4px 26px 62px; height: 240px; }
@@ -426,5 +426,6 @@ applyLang(lang);
 </script>
   <script>window.addEventListener("load",function(){try{window.goatcounter=window.goatcounter||{};window.goatcounter.path=function(p){return location.host+(p==="/"?"/index":p)};var s=document.createElement("script");s.async=true;s.src="https://stats.podlevskikh.com/count.js";s.setAttribute("data-goatcounter","https://stats.podlevskikh.com/count");s.onerror=function(){};document.body.appendChild(s)}catch(e){}});</script>
   <script>document.addEventListener("click",function(ev){try{var a=ev.target.closest("a");if(!a||!a.href)return;var href=a.href,name=null;if(/t\.me\/yerevan_afisha_bot/.test(href))name="telegram-afisha";else if(/t\.me\/podlevskikh_consult_bot/.test(href))name="telegram-consult";else if(/t\.me\/VladimirPodlevskikh/.test(href))name="telegram-personal";else if(/calendly\.com/.test(href))name="calendly";else if(/tutor\.podlevskikh\.com/.test(href)&&location.host!=="tutor.podlevskikh.com")name="to-tutor";var path;if(name){path="/cta-"+name;}else if(a.hostname&&a.hostname!==location.hostname&&(a.protocol==="http:"||a.protocol==="https:")){path="/out-"+a.hostname;}else return;var u="https://stats.podlevskikh.com/count?p="+encodeURIComponent(location.host+path)+"&e=true";if(navigator.sendBeacon){navigator.sendBeacon(u)}else{(new Image()).src=u}}catch(e){}},true);</script>
+<script src="js/hscroll-hint.js" defer></script>
 </body>
 </html>

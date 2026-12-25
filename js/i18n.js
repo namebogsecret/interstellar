@@ -47,6 +47,25 @@ const DICT = {
       hold <b>W</b>, and watch the clocks: near light speed your ship-clock ticks
       slower than the system clock — that's real physics.`,
     'start.launch': '▶ Launch (click to capture the mouse)',
+    'start.short.touch': `You start in <b>orbit around Earth</b>. Drag on the screen to look around, push the <b>left stick</b> to fly — the buttons on the right and the <b>☰</b> menu do the rest (<b>?</b> brings this screen back).`,
+    'start.tip.touch': `<b>Never flown before? Try this:</b> tap <b>⇆ target</b> until it says the Moon, then <b>⤓ jump</b> to land beside it. Or push the stick forward and watch the clocks: near light speed your ship-clock ticks slower than the system clock — that's real physics.`,
+    'start.launch.touch': '▶ Launch',
+    'ev.online.touch': 'Systems online · orbiting Earth. Tap Launch to start.',
+    'hub.summary': 'Tools · other pages of the site',
+    'hub.accel.t': 'Acceleration & braking', 'hub.accel.d': "Flip-and-burn vs flyby to Proxima and Barnard's Star",
+    'hub.accuracy.t': 'How accurate is it?', 'hub.accuracy.d': '34 checks against closed-form relativity',
+    'hub.comms.t': 'Ship communications', 'hub.comms.d': 'Signal delay and Doppler shift by distance and speed',
+    'hub.drake.t': 'Drake equation', 'hub.drake.d': 'How many civilisations? Monte-Carlo with honest ranges',
+    'hub.dust.t': 'Dust & shield', 'hub.dust.d': 'What interstellar dust does to a craft at 0.05–0.5 c',
+    'hub.engines.t': 'Engines compared', 'hub.engines.d': 'Seven propulsion types on the same trip',
+    'hub.laser-sail.t': 'Laser sail', 'hub.laser-sail.d': 'Light sail to Proxima: mass, laser power, sail area',
+    'hub.mission.t': 'Mission builder', 'hub.mission.d': 'Pick a star, engine, payload and energy budget',
+    'hub.neighbors.t': 'Galactic neighbours', 'hub.neighbors.d': '50 nearest stars: flight time by ship and Earth clocks',
+    'hub.physics-verification.t': 'Physics verification', 'hub.physics-verification.d': 'The tests and tolerances behind every claim',
+    'hub.porthole.t': 'Porthole view', 'hub.porthole.d': 'The starry sky at relativistic speed: aberration, Doppler',
+    'hub.relativistic-flight.t': 'Relativistic flight', 'hub.relativistic-flight.d': 'Constant 1 g: gamma and clocks to the nearest stars',
+    'hub.twins.t': 'Twin paradox', 'hub.twins.d': 'How much less the travelling twin ages',
+    'hub.where-we-reach.t': 'Where we reach', 'hub.where-we-reach.d': 'How far in one lifetime at constant acceleration',
     'start.cta': 'The physics under the hood — orbits, gravity, special relativity — is the same physics taught in IB, AP and SAT courses. I\'m the physicist who built this and who teaches it: <a href="https://tutor.podlevskikh.com" target="_blank" rel="noopener" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">tutor.podlevskikh.com</a> — <a href="physics-verification.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">how we verify the physics</a> — <a href="where-we-reach.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">how far could we fly in a lifetime?</a> — <a href="relativistic-flight.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">relativistic flight</a>',
 
     // --- HUD labels ---
@@ -183,6 +202,25 @@ const DICT = {
       Землю, держите <b>W</b> и следите за часами: у скорости света ваши часы идут
       медленнее «мировых» — это настоящая физика.`,
     'start.launch': '▶ Старт (клик — захватить мышь)',
+    'start.short.touch': `Вы на орбите вокруг <b>Земли</b>. Проведите пальцем по экрану — осмотреться, толкните <b>левый стик</b> — лететь; остальное — кнопки справа и меню <b>☰</b> (кнопка <b>?</b> вернёт этот экран).`,
+    'start.tip.touch': `<b>Никогда не летали? Попробуйте так:</b> нажимайте <b>⇆ target</b>, пока цель не станет «Луна», затем <b>⤓ jump</b> — перенесётесь к ней. Или толкните стик вперёд и следите за часами: у скорости света часы корабля идут медленнее системных — это настоящая физика.`,
+    'start.launch.touch': '▶ Старт',
+    'ev.online.touch': 'Системы в норме · орбита Земли. Нажмите «Старт».',
+    'hub.summary': 'Инструменты · другие страницы сайта',
+    'hub.accel.t': 'Разгон и торможение', 'hub.accel.d': 'Разворот с торможением или пролёт — до Проксимы и звезды Барнарда',
+    'hub.accuracy.t': 'Насколько это точно?', 'hub.accuracy.d': '34 проверки по замкнутым формулам СТО',
+    'hub.comms.t': 'Связь с кораблём', 'hub.comms.d': 'Задержка сигнала и доплеровский сдвиг от расстояния и скорости',
+    'hub.drake.t': 'Уравнение Дрейка', 'hub.drake.d': 'Сколько цивилизаций? Монте-Карло с честными диапазонами',
+    'hub.dust.t': 'Пыль и щит', 'hub.dust.d': 'Что межзвёздная пыль делает с кораблём на 0,05–0,5 c',
+    'hub.engines.t': 'Сравнение двигателей', 'hub.engines.d': 'Семь типов тяги на одном маршруте',
+    'hub.laser-sail.t': 'Лазерный парус', 'hub.laser-sail.d': 'Парус к Проксиме: масса, мощность лазера, площадь',
+    'hub.mission.t': 'Конструктор миссии', 'hub.mission.d': 'Звезда, двигатель, нагрузка и бюджет энергии',
+    'hub.neighbors.t': 'Соседи по галактике', 'hub.neighbors.d': '50 ближайших звёзд: время полёта по часам корабля и Земли',
+    'hub.physics-verification.t': 'Проверка физики', 'hub.physics-verification.d': 'Тесты и допуски за каждым утверждением',
+    'hub.porthole.t': 'Вид из иллюминатора', 'hub.porthole.d': 'Звёздное небо на релятивистской скорости: аберрация, доплер',
+    'hub.relativistic-flight.t': 'Релятивистский полёт', 'hub.relativistic-flight.d': 'Постоянные 1 g: гамма-фактор и часы до ближайших звёзд',
+    'hub.twins.t': 'Парадокс близнецов', 'hub.twins.d': 'Насколько меньше стареет летящий близнец',
+    'hub.where-we-reach.t': 'Докуда долетим', 'hub.where-we-reach.d': 'Как далеко за одну жизнь при постоянном ускорении',
     'start.cta': 'Физика под капотом — орбиты, гравитация, специальная теория относительности — та же, что в курсах IB, AP и SAT. Я физик, который это построил и который её преподаёт: <a href="https://tutor.podlevskikh.com" target="_blank" rel="noopener" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">tutor.podlevskikh.com</a> — <a href="physics-verification.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">как мы проверяем физику</a> — <a href="where-we-reach.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">куда долетим за жизнь?</a> — <a href="relativistic-flight.html" style="color:#7fb3ff;text-decoration:none;border-bottom:1px dotted rgba(127,179,255,.5)">релятивистский полёт</a>',
 
     'hud.speed': 'СКОРОСТЬ', 'hud.gamma': 'γ (растяжение времени)', 'hud.dilation': 'ЗАМЕДЛЕНИЕ ВРЕМЕНИ',
@@ -305,10 +343,22 @@ export function t(key, vars) {
   return s;
 }
 
+// Тот же критерий, что isTouch в main.js. Node-тесты (нет matchMedia/window) — не сенсорные.
+export function isTouchDevice() {
+  try {
+    return (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) ||
+      (typeof window !== 'undefined' && 'ontouchstart' in window) ||
+      (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+  } catch { return false; }
+}
+
 export function applyStatic() {
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(el.dataset.i18nHtml); });
+  const touch = isTouchDevice();
+  // data-i18n-touch="<key>" — другая формулировка для сенсорного устройства (без мыши/W).
+  const pick = (el, key) => (touch && el.dataset.i18nTouch) ? el.dataset.i18nTouch : key;
+  document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(pick(el, el.dataset.i18n)); });
+  document.querySelectorAll('[data-i18n-html]').forEach((el) => { el.innerHTML = t(pick(el, el.dataset.i18nHtml)); });
   document.querySelectorAll('[data-lang]').forEach((el) => el.classList.toggle('active', el.dataset.lang === lang));
 }
 
