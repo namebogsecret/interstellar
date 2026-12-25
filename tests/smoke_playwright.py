@@ -38,6 +38,22 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
+def stub_external(target):
+    """Deterministic runs: every request to the analytics host is answered locally.
+
+    stats.podlevskikh.com serves goatcounter / session-replay / feedback widget /
+    network footer. Reaching it from CI is flaky (timeouts, 400 from /rr/ingest —
+    see ГРАБЛИ.md), and none of it is under test. An empty 200 JS body keeps
+    <script src> from raising a load error; anything ELSE (a real pageerror, a
+    failed local asset, a failed request to any other host) still fails the test.
+    `target` is a Page or a BrowserContext.
+    """
+    target.route(
+        re.compile(r"^https?://stats\.podlevskikh\.com/"),
+        lambda route: route.fulfill(status=200, content_type="text/javascript", body=""),
+    )
+
+
 def serve(port):
     handler = functools.partial(QuietHandler, directory=ROOT)
     httpd = socketserver.TCPServer(("127.0.0.1", port), handler)
@@ -263,9 +279,10 @@ def run_mirror(out_dir):
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             page = browser.new_page(viewport={"width": 1280, "height": 720})
+            stub_external(page)
             pageerrors = []
             page.on("pageerror", lambda e: pageerrors.append(str(e)))
-            page.goto(url, wait_until="load", timeout=30000)
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_timeout(2500)
             page.locator("body").click()
             page.wait_for_timeout(300)
@@ -585,6 +602,7 @@ def _run_touch_viewport(browser, url, vp):
         has_touch=True,
         is_mobile=True,
     )
+    stub_external(context)
     page = context.new_page()
     # Same beacon-noise filtering as the original single-viewport --touch
     # (see _is_beacon_noise docstring): the native "Failed to load resource"
@@ -600,7 +618,7 @@ def _run_touch_viewport(browser, url, vp):
 
     try:
         try:
-            page.goto(url, wait_until="load", timeout=30000)
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
             page.wait_for_function(
                 "() => !!window.SIM && !!window.SIM.ship && !!window.SIM.sim",
                 timeout=15000,
@@ -903,16 +921,26 @@ def main():
     errors = []
     try:
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page()
+            # Software GL is what runs here; the full 1280x720 relativistic frame makes
+            # every keypress wait tens of seconds on a loaded box (the old "red on clean
+            # main"). A small viewport + explicit SwiftShader keeps the frame loop real
+            # but cheap. Nothing in this scenario depends on the canvas size.
+            browser = p.chromium.launch(headless=True, args=[
+                "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            page = browser.new_page(viewport={"width": 640, "height": 360})
+            stub_external(page)
             page.on("console", lambda m: errors.append(f"console.{m.type}: {m.text}")
                     if m.type in ("error",) else None)
             page.on("pageerror", lambda e: errors.append(f"pageerror: {e}"))
             page.on("requestfailed", lambda r: errors.append(
                 f"requestfailed: {r.url} {r.failure}"))
-            page.goto(url, wait_until="load", timeout=30000)
-            # let WebGL init + a few animation frames run
-            page.wait_for_timeout(2500)
+            page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            # explicit readiness: start button present AND the sim module booted
+            page.wait_for_selector("#startbtn", state="attached", timeout=20000)
+            page.wait_for_function(
+                "() => !!window.SIM && !!window.SIM.ship && !!window.SIM.sim", timeout=20000)
+            # let a few animation frames run
+            page.wait_for_timeout(1500)
             # dismiss start screen if present (Enter), then exercise handlers
             body = page.locator("body")
             body.click()
@@ -935,18 +963,27 @@ def main():
             # screen must stay reachable via scroll, not run off-page. Fresh
             # page + Launch NOT clicked, so #startscreen (and its <details>,
             # closed by default) is what's on screen.
+            # Drop the first page's WebGL frame loop before opening a second one —
+            # two software-GL loops at once starve each other and every actionability
+            # wait ("element stable") times out (flaky red on a loaded box).
+            page.close()
             short_page = browser.new_page(viewport={"width": 390, "height": 600})
-            short_page.goto(url, wait_until="load", timeout=30000)
-            short_page.wait_for_timeout(1500)
+            stub_external(short_page)
+            short_page.goto(url, wait_until="domcontentloaded", timeout=30000)
+            short_page.wait_for_selector("#startbtn", state="visible", timeout=20000)
+            short_page.wait_for_timeout(500)
             btn = short_page.locator("#startbtn")
             try:
-                btn.scroll_into_view_if_needed(timeout=5000)
+                # JS scroll, not Locator.scroll_into_view_if_needed(): the latter waits
+                # for a "stable" element, which a busy render loop can starve.
+                btn.evaluate("el => el.scrollIntoView({block: 'nearest'})", timeout=10000)
             except Exception as ex:
-                errors.append(f"short-viewport: #startbtn scroll_into_view_if_needed raised: {ex}")
+                errors.append(f"short-viewport: #startbtn scrollIntoView raised: {ex}")
+            short_page.wait_for_timeout(300)
             if not btn.is_visible():
-                errors.append("short-viewport: #startbtn not visible after scroll_into_view_if_needed")
+                errors.append("short-viewport: #startbtn not visible after scrollIntoView")
             else:
-                box = btn.bounding_box()
+                box = btn.bounding_box(timeout=10000)
                 if not box or box["y"] < 0 or (box["y"] + box["height"]) > 600:
                     errors.append(f"short-viewport: #startbtn out of [0,600] bounds after scroll: {box}")
             short_page.close()

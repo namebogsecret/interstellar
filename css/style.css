@@ -303,3 +303,36 @@ body.touch .controls-touch { display: block; }
      above #status (bottom:184px ⇒ top ≈ 615px on 844px-tall viewports). */
   #onboardhint { top: 280px; font-size: 11px; max-width: 92vw; }
 }
+
+/* ---- start screen: tools hub (index.html #hub) ----
+   Collapsed by default so Launch stays fully visible on a 360x800 phone. */
+#startscreen #hub { margin-top: 14px; border-top: 1px solid rgba(120,200,230,0.12); padding-top: 4px; }
+#startscreen .hubgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 2px; }
+#startscreen .hubgrid a {
+  display: flex; flex-direction: column; gap: 1px; padding: 7px 9px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 8px; text-decoration: none;
+  background: rgba(40,90,120,0.12); color: #b9d8e6; overflow-wrap: anywhere;
+}
+#startscreen .hubgrid a:hover, #startscreen .hubgrid a:focus-visible { background: rgba(60,116,148,0.35); border-color: #3d7494; outline: none; }
+#startscreen .hubgrid a b { color: #d7f6ff; font-size: 12px; }
+#startscreen .hubgrid a span { color: var(--dim); font-size: 11px; line-height: 1.4; }
+@media (max-width: 520px) { #startscreen .hubgrid { grid-template-columns: 1fr; } }
+
+/* ---- third-party feedback widget (⚠️ #fb-root, pos:"tl") vs the flight HUD ----
+   In flight the widget sat on top of the left HUD text. Its position is driven by
+   inline --fb-x/--fb-y (autoDodge rewrites them), so override left/top directly.
+   Parked mid-left: below #hud (bottom ≈ 268px), above the joystick. Only once the
+   start screen is closed (body.flying) — before that the corner is free. */
+body.touch.flying #fb-root { left: 6px !important; top: 46% !important; right: auto !important; bottom: auto !important; }
+@media (max-width: 760px) {
+  body.flying #fb-root { left: 6px !important; top: 46% !important; right: auto !important; bottom: auto !important; }
+}
+
+/* ---- narrow phones: the bottom button row (#tbtns-b, ~354px wide) spans the
+   whole width and used to cover the lowest right-hand button (✖ STOP).
+   Lift the stick and the right-hand thrust column above the row. */
+@media (max-width: 520px) {
+  #touchui #joy { bottom: 80px; }
+  #touchui #tbtns-r { bottom: 80px; }
+  #status { bottom: 244px; }
+}
