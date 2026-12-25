@@ -868,7 +868,8 @@ def run_touch():
         # only the BrowserContext (and thus viewport/has_touch/is_mobile) is
         # per-viewport.
         with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
+            browser = p.chromium.launch(headless=True, args=[
+                "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
             for vp in _TOUCH_VIEWPORTS:
                 errs, warns = _run_touch_viewport(browser, url, vp)
                 all_errors.extend((vp["label"], e) for e in errs)
