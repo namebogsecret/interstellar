@@ -1,10 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Перехватчик JS-ошибок: ПЕРВЫМ и без defer, иначе падение старта
+     страницы в отчёт не попадёт. Канон: ~/js-error-autofix/widget/. -->
+<script>window.__fbConfig={"base": "https://stats.podlevskikh.com", "pos": "tl", "compact": "always"};window.__fbErrors=[];(function(){function p(e){try{if(window.__fbErrors.length<25)window.__fbErrors.push(e)}catch(x){}}
+window.addEventListener("error",function(ev){var el=ev.target;if(el&&el!==window&&(el.tagName==="IMG"||el.tagName==="SCRIPT"||el.tagName==="LINK")){p({type:"resource",message:el.tagName+" failed: "+String(el.src||el.href||"").slice(0,300)});return}
+p({type:"error",message:String(ev.message||"error").slice(0,500),source:String(ev.filename||"").slice(0,300),line:ev.lineno,col:ev.colno,stack:String((ev.error&&ev.error.stack)||"").slice(0,1500),early:true})},true);
+window.addEventListener("unhandledrejection",function(ev){var r=ev.reason;p({type:"unhandledrejection",message:String((r&&(r.message||r))||"rejection").slice(0,500),stack:String((r&&r.stack)||"").slice(0,1500),early:true})})})();</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Twin paradox in transit — Interstellar</title>
-<meta name="description" content="Twin paradox in transit: how much less the travelling twin ages on a round trip at constant cruise speed or under constant 1 g-class acceleration. Interactive clocks and world line." />
+<meta name="description" content="Twin paradox in transit: how much less the travelling twin ages on a round trip at cruise speed or under 1 g-class acceleration. Interactive." />
 <link rel="icon" href="/favicon.ico" sizes="any" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" sizes="120x120" href="/favicon-120.png" />
@@ -85,6 +91,63 @@
   canvas.plot.short { height: 200px; }
   .ctl .presets { margin-top: 6px; }
 </style>
+<link rel="canonical" href="https://space.podlevskikh.com/twins.html" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Interstellar" />
+<meta property="og:title" content="Twin paradox in transit — Interstellar" />
+<meta property="og:description" content="Twin paradox in transit: how much less the travelling twin ages on a round trip at cruise speed or under 1 g-class acceleration. Interactive." />
+<meta property="og:url" content="https://space.podlevskikh.com/twins.html" />
+<meta property="og:image" content="https://space.podlevskikh.com/assets/og/space-og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Twin paradox in transit — Interstellar" />
+<meta name="twitter:description" content="Twin paradox in transit: how much less the travelling twin ages on a round trip at cruise speed or under 1 g-class acceleration. Interactive." />
+<meta name="twitter:image" content="https://space.podlevskikh.com/assets/og/space-og.png" />
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Twin paradox in transit — Interstellar",
+ "description": "Twin paradox in transit: how much less the travelling twin ages on a round trip at cruise speed or under 1 g-class acceleration. Interactive.",
+ "url": "https://space.podlevskikh.com/twins.html",
+ "inLanguage": [
+  "en",
+  "ru"
+ ],
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Interstellar",
+  "url": "https://space.podlevskikh.com/"
+ },
+ "author": {
+  "@type": "Person",
+  "@id": "https://tutor.podlevskikh.com/#vladimir",
+  "name": "Vladimir Podlevskikh",
+  "alternateName": "Владимир Подлевских",
+  "url": "https://tutor.podlevskikh.com/",
+  "sameAs": [
+   "https://linkedin.com/in/vladimir-podlevskikh",
+   "https://preply.in/VLADIMIR6EN2958527510",
+   "https://t.me/VladimirPodlevskikh",
+   "https://profi.ru/profile/PodlevskihVN/",
+   "https://podlevskikh.com/",
+   "https://physics.podlevskikh.com/",
+   "https://calc.podlevskikh.com/",
+   "https://calculators.podlevskikh.com/",
+   "https://olymp.podlevskikh.com/",
+   "https://exam.podlevskikh.com/",
+   "https://graph.podlevskikh.com/",
+   "https://python.podlevskikh.com/",
+   "https://praxis.podlevskikh.com/",
+   "https://rocket.podlevskikh.com/",
+   "https://space.podlevskikh.com/"
+  ]
+ },
+ "applicationCategory": "EducationalApplication",
+ "operatingSystem": "Any (web)"
+}
+</script>
 </head>
 <body>
 <main>
@@ -334,5 +397,7 @@ window.addEventListener('resize', render);
 applyLang(lang);
 document.body.dataset.ready = '1';
 </script>
+  <script>window.addEventListener("load",function(){try{window.goatcounter=window.goatcounter||{};window.goatcounter.path=function(p){return location.host+(p==="/"?"/index":p)};var s=document.createElement("script");s.async=true;s.src="https://stats.podlevskikh.com/count.js";s.setAttribute("data-goatcounter","https://stats.podlevskikh.com/count");s.onerror=function(){};document.body.appendChild(s)}catch(e){}});</script>
+  <script>document.addEventListener("click",function(ev){try{var a=ev.target.closest("a");if(!a||!a.href)return;var href=a.href,name=null;if(/t\.me\/yerevan_afisha_bot/.test(href))name="telegram-afisha";else if(/t\.me\/podlevskikh_consult_bot/.test(href))name="telegram-consult";else if(/t\.me\/VladimirPodlevskikh/.test(href))name="telegram-personal";else if(/calendly\.com/.test(href))name="calendly";else if(/tutor\.podlevskikh\.com/.test(href)&&location.host!=="tutor.podlevskikh.com")name="to-tutor";var path;if(name){path="/cta-"+name;}else if(a.hostname&&a.hostname!==location.hostname&&(a.protocol==="http:"||a.protocol==="https:")){path="/out-"+a.hostname;}else return;var u="https://stats.podlevskikh.com/count?p="+encodeURIComponent(location.host+path)+"&e=true";if(navigator.sendBeacon){navigator.sendBeacon(u)}else{(new Image()).src=u}}catch(e){}},true);</script>
 </body>
 </html>
