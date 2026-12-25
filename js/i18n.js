@@ -343,12 +343,16 @@ export function t(key, vars) {
   return s;
 }
 
-// Тот же критерий, что isTouch в main.js. Node-тесты (нет matchMedia/window) — не сенсорные.
+// Строже, чем isTouch в main.js (тот включает тач-UI). Node-тесты (нет matchMedia/window) — не сенсорные.
 export function isTouchDevice() {
   try {
-    return (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) ||
-      (typeof window !== 'undefined' && 'ontouchstart' in window) ||
+    // Текст стартового экрана меняем только если ОСНОВНОЙ указатель — палец. Ноутбук с тачскрином
+    // (мышь/тачпад + hover) остаётся с клавиатурными подсказками (verify-находка 25.12).
+    const mm = typeof matchMedia === 'function';
+    if (mm && matchMedia('(pointer: coarse)').matches) return true;
+    const touch = (typeof window !== 'undefined' && 'ontouchstart' in window) ||
       (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 0);
+    return touch && !(mm && matchMedia('(hover: hover)').matches);
   } catch { return false; }
 }
 
