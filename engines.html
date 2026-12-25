@@ -73,7 +73,7 @@
   .axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
   .axis span.first { transform: none; } .axis span.last { transform: translateX(-100%); }
   .oos { color: #ffd28a; font-size: 10.5px; margin-left: 5px; font-weight: 400; }
-  .badge { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin: 1px 3px 1px 0; font-size: 11px; color: #ffd28a; white-space: nowrap; }
+  .badge { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 0 7px; margin: 1px 3px 1px 0; font-size: 11px; color: #ffd28a; white-space: normal; overflow-wrap: anywhere; max-width: 100%; }
   .badge.bad { color: #ff9c9c; }
   .legend { color: var(--dim); font-size: 11.5px; margin: 4px 0; }
   .achart { position: relative; margin: 10px 4px 26px 62px; height: 240px; }
@@ -361,5 +361,6 @@ $('langtoggle').addEventListener('click', (ev) => {
 });
 applyLang(lang);
 </script>
+<script src="js/hscroll-hint.js" defer></script>
 </body>
 </html>
